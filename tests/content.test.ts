@@ -149,3 +149,11 @@ describe('сценарии ИИ', () => {
     }
   });
 });
+
+describe('теги навыков', () => {
+  it('у каждого тега упражнений есть русское название', async () => {
+    const { SKILL_LABELS } = await import('@/core/skills');
+    const missing = [...new Set(allExercises.flatMap((x) => x.ex.tags))].filter((t) => !SKILL_LABELS[t]);
+    expect(missing).toEqual([]);
+  });
+});

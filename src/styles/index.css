@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f5ec;
+  --color-brand-200: #95eadb;
+  --color-brand-300: #59d7c4;
+  --color-brand-400: #2ebcab;
+  --color-brand-500: #149f90;
+  --color-brand-600: #0e8176;
+  --color-brand-700: #0f6760;
+  --color-brand-800: #11524e;
+  --color-brand-900: #124441;
+  --color-hu-red: #ce2939;
+  --color-hu-green: #477050;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Кликабельное венгерское слово (озвучка). */
+.hu-word {
+  @apply cursor-pointer rounded font-medium text-brand-700 decoration-brand-400/60 decoration-dotted underline-offset-4 hover:underline dark:text-brand-300;
+}
+
+.focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+.animate-shake {
+  animation: shake 0.25s ease-in-out 2;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Цвета графиков (проверены на контраст и различимость при дальтонизме, светлая и тёмная темы). */
+:root {
+  --viz-surface: #ffffff;
+  --viz-grid: #e2e8f0;
+  --viz-bar: #149f90;
+  --viz-bar-hover: #0f6760;
+  --viz-ref: #64748b;
+  --viz-ord-1: #2ebcab;
+  --viz-ord-2: #149f90;
+  --viz-ord-3: #0f6760;
+  --viz-ord-4: #124441;
+}
+.dark {
+  --viz-surface: #0f172a;
+  --viz-grid: #1e293b;
+  --viz-bar: #149f90;
+  --viz-bar-hover: #59d7c4;
+  --viz-ref: #94a3b8;
+  --viz-ord-1: #0e8176;
+  --viz-ord-2: #149f90;
+  --viz-ord-3: #59d7c4;
+  --viz-ord-4: #c9f5ec;
+}

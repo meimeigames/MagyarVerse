@@ -8,7 +8,7 @@
  * Основы с чередованием (ló → lovon, tükör → tükrön) учтены явным списком.
  */
 import { harmonyOf, type HarmonyInfo } from './harmony';
-import { isVowel } from './text';
+import { countSyllables, isVowel } from './text';
 
 export type SuffixId =
   | 'ban'
@@ -250,4 +250,14 @@ export function attachSuffix(word: string, id: SuffixId): SuffixResult {
 export function spatialTable(word: string): { id: SuffixId; form: string }[] {
   const order: SuffixId[] = ['ban', 'ba', 'bol', 'on', 'ra', 'rol', 'nal', 'hoz', 'tol', 'nak', 'val'];
   return order.map((id) => ({ id, form: attachSuffix(word, id).form }));
+}
+
+/**
+ * Слова с возможной беглой гласной (étterem → éttermen, álom → álmon): форму на -on/-en/-ön
+ * по общему правилу построить нельзя, поэтому интерфейс не показывает её, если слово
+ * не выверено вручную (см. IRREGULAR_SUPERESSIVE).
+ */
+export function superessiveUncertain(word: string): boolean {
+  const w = word.toLowerCase();
+  return !IRREGULAR_SUPERESSIVE[w] && /[^aáeéiíoóöőuúüű][oeö][mrlnkz]$/.test(w) && countSyllables(w) >= 2;
 }
